@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSCS × Shopify B2B — ROI Model</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #1f2e22;
+      --green-mid: #4a7c1f;
+      --green-light-accent: #799102;
+      --green-pale: #e4f29f;
+      --green: #4a7c1f;
+      --green-light: #f1f7dc;
+      --dark: #1f2937;
+      --gray: #4b5563;
+      --gray-light: #f3f4f6;
+      --border: #e5e7eb;
+      --white: #ffffff;
+      --yellow: #ffffbf;
+      --yellow-border: #d4c431;
+      --red: #b91c1c;
+      --blue: #365314;
+      --radius: 16px;
+      --shadow: 0 1px 4px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f9fafb;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: #000000;
+      color: #fff;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; letter-spacing: -.3px; color: #fff; }
+    .logo svg { width: 26px; height: 26px; }
+    .badge { background: var(--green-pale); color: var(--green-dark); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; letter-spacing: .4px; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: #9ca3af; text-decoration: none; font-size: 13px; transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+    @media (max-width: 820px) { .nav-links { display: none; } }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--green-dark);
+      color: #fff;
+      padding: 72px 32px 64px;
+      text-align: center;
+    }
+    .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green-pale); margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 50px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px; color: #fff; }
+    .hero h1 span { color: var(--green-pale); }
+    .hero p { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 660px; margin: 0 auto 36px; font-weight: 400; }
+    .hero-stats { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+    .hero-stat { text-align: center; }
+    .hero-stat .val { font-size: 36px; font-weight: 800; letter-spacing: -1px; color: #fff; }
+    .hero-stat .lbl { font-size: 12px; color: var(--green-pale); font-weight: 600; letter-spacing: .5px; margin-top: 2px; text-transform: uppercase; }
+
+    /* ── LAYOUT ── */
+    main { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; display: grid; gap: 32px; }
+
+    /* ── SECTION LABEL ── */
+    .section-label { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--green-mid); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--green-pale); }
+
+    /* ── TABS ── */
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 0; position: sticky; top: 60px; background: #fafafa; z-index: 50; padding-top: 4px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 14px 22px; font-size: 14px; font-weight: 700;
+      color: var(--gray); background: transparent; border: none;
+      border-bottom: 2px solid transparent; cursor: pointer;
+      transition: color .15s, border-color .15s; letter-spacing: .3px;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: var(--dark); }
+    .tab-btn.active { color: var(--green-dark); border-bottom-color: var(--green-dark); }
+    .tab-panel { display: none; grid-gap: 32px; gap: 32px; }
+    .tab-panel.active { display: grid; }
+    @media (max-width: 680px) {
+      .tab-btn { padding: 12px 14px; font-size: 13px; }
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px 32px;
+    }
+    .card-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .card-sub { font-size: 13px; color: var(--gray); margin-bottom: 24px; }
+
+    /* ── INPUT GRID ── */
+    .input-note {
+      background: var(--yellow);
+      border: 1px solid var(--yellow-border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #92400e;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subsection-title { font-size: 14px; font-weight: 700; color: var(--dark); margin: 26px 0 12px; letter-spacing: -.2px; }
+    .subsection-title:first-child { margin-top: 0; }
+    .inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .input-field label { display: block; font-size: 12px; font-weight: 600; color: var(--gray); margin-bottom: 6px; letter-spacing: .3px; }
+    .input-field input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+      background: var(--yellow);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .input-field input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(74,124,31,.15); }
+    .input-field .unit { font-size: 11px; color: var(--gray); margin-top: 4px; }
+    .input-display {
+      background: var(--gray-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .input-display--current {
+      background: #fdecec;
+      border-color: #f5c6c6;
+      color: #991b1b;
+    }
+    .input-display--shopify {
+      background: #e6f0fb;
+      border-color: #bfd7ee;
+      color: #1d4d8c;
+    }
+    .uplift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
+    .uplift-item {
+      background: var(--gray-light);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .uplift-item label { font-size: 11px; font-weight: 600; color: var(--gray); display: block; margin-bottom: 6px; }
+    .uplift-item input {
+      width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px;
+      font-size: 14px; font-weight: 600; background: var(--yellow); outline: none;
+      transition: border-color .2s;
+    }
+    .uplift-item input:focus { border-color: var(--green-mid); }
+    .recalc-btn {
+      margin-top: 24px;
+      background: var(--green-dark);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      display: block;
+    }
+    .recalc-btn:hover { background: var(--green-mid); }
+    .recalc-btn:active { transform: scale(.98); }
+
+    /* ── METRICS ROW ── */
+    .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .metric-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+    }
+    .metric-card .m-label { font-size: 11px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+    .metric-card .m-val { font-size: 28px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
+    .metric-card .m-sub { font-size: 12px; color: var(--gray); margin-top: 4px; }
+    .metric-card.green { border-top: 4px solid var(--green-light-accent); }
+    .metric-card.green .m-val { color: var(--green-dark); }
+    .metric-card.blue { border-top: 4px solid var(--green-mid); background: var(--green-pale); }
+    .metric-card.blue .m-label { color: var(--green-dark); opacity: .7; }
+    .metric-card.blue .m-val { color: var(--green-dark); }
+    .metric-card.blue .m-sub { color: var(--green-mid); }
+    .metric-card.orange { border-top: 4px solid var(--green-pale); }
+    .metric-card.orange .m-val { color: var(--green-mid); }
+    .metric-card.dark { border-top: 4px solid var(--green-dark); }
+    .metric-card.dark .m-val { color: var(--green-dark); }
+
+    /* ── TOOLTIPS ── */
+    .tip-wrap { position: relative; display: inline-flex; align-items: center; gap: 7px; }
+    .tip-icon {
+      width: 17px; height: 17px; border-radius: 50%;
+      background: #e5e7eb; border: 1px solid #d1d5db;
+      color: #6b7280; font-size: 10px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: help; flex-shrink: 0; user-select: none;
+      text-transform: none; letter-spacing: 0; font-style: italic;
+    }
+    .tip-box {
+      position: absolute; bottom: calc(100% + 10px); left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a1a; color: #f3f4f6;
+      font-size: 12px; line-height: 1.6; font-weight: 400;
+      padding: 12px 16px; border-radius: 10px;
+      min-width: 260px; max-width: 340px;
+      white-space: normal; opacity: 0; pointer-events: none;
+      transition: opacity .18s; z-index: 200;
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+    .tip-box::after {
+      content: ''; position: absolute; top: 100%; left: 50%;
+      transform: translateX(-50%);
+      border: 7px solid transparent; border-top-color: #1a1a1a;
+    }
+    .tip-box .tip-row { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; }
+    .tip-box .tip-row:not(:last-child) { border-bottom: 1px solid rgba(255,255,255,.08); }
+    .tip-box .tip-lbl { color: #9ca3af; }
+    .tip-box .tip-val { color: #fff; font-weight: 600; white-space: nowrap; }
+    .tip-box .tip-formula { color: var(--green-pale); font-size: 11px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1); }
+    .tip-wrap:hover .tip-box, .tip-wrap:focus-within .tip-box { opacity: 1; }
+
+    /* ── ROI TABLE ── */
+    .roi-table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead tr { background: var(--gray-light); border-bottom: 2px solid var(--green-pale); }
+    thead th { padding: 14px 20px; text-align: left; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--green-dark); }
+    tbody tr { border-bottom: 1px solid var(--gray-light); transition: background .15s; }
+    tbody tr:hover { background: var(--gray-light); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td { padding: 13px 20px; }
+    tbody td:not(:first-child) { text-align: left; font-weight: 500; font-size: 13px; }
+    tbody tr.subtotal td { background: var(--gray-light); font-weight: 700; }
+    tbody tr.highlight td { background: var(--green-pale); color: var(--green-dark); font-weight: 800; font-size: 15px; }
+    tbody tr.cost td { color: var(--red); }
+    .roi-badge { display: inline-block; background: var(--green-pale); color: var(--green-dark); border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 700; letter-spacing: .3px; }
+    .roi-badge.dim { background: var(--gray-light); color: var(--gray); }
+    .roi-summary-table td:not(:first-child) { text-align: right !important; font-weight: 600 !important; font-size: 14px !important; }
+    .roi-summary-table th:not(:first-child) { text-align: right !important; }
+
+    /* ── CHART CARDS ── */
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 680px) { .charts-grid { grid-template-columns: 1fr; } .uplift-grid { grid-template-columns: 1fr; } }
+    .chart-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+    .chart-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .chart-card p { font-size: 12px; color: var(--gray); margin-bottom: 20px; }
+    .chart-wrap { position: relative; height: 220px; }
+
+    /* ── PLATFORM VALUE GAP ── */
+    .gap-card { padding: 0; overflow: hidden; }
+    .gap-split { display: grid; grid-template-columns: 1fr 1fr; }
+    .gap-col { padding: 32px 32px 28px; }
+    .gap-col--current { background: var(--gray-light); border-right: 1px solid var(--border); }
+    .gap-col--shopify { background: var(--green-light); }
+    .gap-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 12px; }
+    .gap-col--current .gap-eyebrow { color: var(--gray); }
+    .gap-col--shopify .gap-eyebrow { color: var(--green-mid); }
+    .gap-price { font-size: 26px; font-weight: 800; letter-spacing: -.5px; line-height: 1.15; }
+    .gap-col--current .gap-price { color: var(--dark); }
+    .gap-col--shopify .gap-price { color: var(--green-dark); }
+    .gap-price-sub { font-size: 14px; font-weight: 600; margin-top: 4px; }
+    .gap-col--current .gap-price-sub { color: #9a6a1e; }
+    .gap-col--shopify .gap-price-sub { color: var(--green-mid); }
+    .gap-annual { font-size: 13px; margin: 12px 0 22px; line-height: 1.55; }
+    .gap-col--current .gap-annual { color: var(--gray); }
+    .gap-col--shopify .gap-annual { color: var(--green-dark); }
+    .gap-annual strong { font-weight: 700; }
+    .gap-list { list-style: none; padding: 0; margin: 0; font-size: 13.5px; line-height: 1.55; }
+    .gap-list li { display: flex; gap: 10px; padding: 5px 0; align-items: flex-start; }
+    .gap-list li::before { flex-shrink: 0; font-weight: 700; line-height: 1.55; }
+    .gap-col--current .gap-list li { color: var(--gray); }
+    .gap-col--current .gap-list li::before { content: "—"; color: #9ca3af; }
+    .gap-col--shopify .gap-list li { color: var(--green-dark); }
+    .gap-col--shopify .gap-list li::before { content: "✓"; color: var(--green-mid); }
+    .gap-delta { background: var(--green-dark); color: #fff; padding: 24px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+    .gap-delta-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--green-pale); margin-bottom: 6px; }
+    .gap-delta-head { font-size: 19px; font-weight: 700; line-height: 1.4; color: #fff; }
+    .gap-delta-head .num { color: var(--green-pale); }
+    .gap-delta-sub { font-size: 13px; color: rgba(228,242,159,0.85); max-width: 360px; line-height: 1.55; }
+    .gap-delta-sub strong { color: #fff; font-weight: 700; }
+
+    .gap-chart { padding: 32px; border-top: 1px solid var(--border); background: var(--white); }
+    .gap-chart-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--green-mid); margin-bottom: 10px; }
+    .gap-chart-head { font-size: 20px; font-weight: 800; line-height: 1.3; color: var(--dark); margin-bottom: 8px; letter-spacing: -.3px; }
+    .gap-chart-sub { font-size: 14px; color: var(--gray); line-height: 1.6; max-width: 760px; margin-bottom: 22px; }
+    .gap-chart-sub strong { color: var(--dark); font-weight: 700; }
+    .gap-chart-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+    .gap-chart-stat { padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--gray-light); }
+    .gap-chart-stat .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); margin-bottom: 6px; }
+    .gap-chart-stat .val { font-size: 24px; font-weight: 800; color: var(--green-dark); letter-spacing: -.4px; }
+    .gap-chart-canvas-wrap { position: relative; width: 100%; height: 300px; min-height: 300px; }
+    .gap-chart-canvas-wrap canvas { display: block !important; max-width: 100% !important; }
+
+    @media (max-width: 680px) {
+      .gap-split { grid-template-columns: 1fr; }
+      .gap-col--current { border-right: none; border-bottom: 1px solid var(--border); }
+      .gap-delta { flex-direction: column; align-items: flex-start; }
+      .gap-delta-sub { max-width: none; }
+      .gap-chart { padding: 24px; }
+      .gap-chart-stats { grid-template-columns: 1fr; }
+      .gap-chart-canvas-wrap { height: 260px; }
+    }
+
+    /* ── DRIVER LIST ── */
+    .drivers-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .driver-item { display: flex; align-items: flex-start; gap: 14px; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--white); }
+    .driver-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; }
+    .driver-text .dt { font-size: 14px; font-weight: 700; color: var(--green-dark); }
+    .driver-text .ds { font-size: 12px; color: var(--gray); margin-top: 4px; line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    footer { background: #000000; color: #9ca3af; text-align: center; padding: 24px; font-size: 12px; }
+    footer a { color: #fff; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="28" height="28" rx="7" fill="#e4f29f"/>
+      <path d="M10 12.5h12M10 16h12M10 19.5h7" stroke="#1f2e22" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    RSCS × Shopify B2B
+    <span class="badge">ROI Model</span>
+  </div>
+  <nav class="nav-links">
+    <a href="#opportunity">The Opportunity</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#inputs">Inputs</a>
+    <a href="#results">Results</a>
+    <a href="#roi-table">3-Year View</a>
+    <a href="#qual-drivers">Qualitative</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Shopify × Restaurant Supply Chain Solutions · B2B Re-Platform</div>
+  <h1>Hit the <span>70% online adoption</span> goal — and grow GMV doing it.</h1>
+  <p>RSCS runs 22K SKUs across 513 franchisee organizations and ~19,000 stores, with more than half of orders still keyed in by hand. Shopify B2B unifies the franchise hierarchy, makes products findable, and shifts ordering to self-serve — recovering labor and compounding GMV on the existing base.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="val" id="h-gmv-uplift">$8.9M</div><div class="lbl">Annual GMV Uplift</div></div>
+    <div class="hero-stat"><div class="val" id="h-3yr-net">$26.7M</div><div class="lbl">3-Year Net Benefit</div></div>
+    <div class="hero-stat"><div class="val" id="h-adoption">48% → 70%</div><div class="lbl">Online Adoption Goal</div></div>
+    <div class="hero-stat"><div class="val" id="h-payback">&lt;1 mo</div><div class="lbl">Payback Period</div></div>
+  </div>
+</div>
+
+<main>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+    <button class="tab-btn" data-tab="model" role="tab" aria-selected="false">Detailed ROI Model</button>
+    <button class="tab-btn" data-tab="gain" role="tab" aria-selected="false">RSCS Gain</button>
+  </div>
+
+  <div id="tab-overview" class="tab-panel active" role="tabpanel">
+
+  <!-- ─── THE OPPORTUNITY ─── -->
+  <div id="opportunity">
+    <div class="section-label">The Opportunity — Move from manual order-taking to a self-serve B2B platform built for franchise scale.</div>
+    <div class="card gap-card">
+      <div class="gap-split">
+        <div class="gap-col gap-col--current">
+          <div class="gap-eyebrow">Today — Custom SCA Platform + NetSuite</div>
+          <div class="gap-price">48% online</div>
+          <div class="gap-price-sub">52% of orders keyed by hand</div>
+          <div class="gap-annual">≈ <strong id="gap-current-labor">$159K</strong> / year in manual order-entry labor · grows with order volume</div>
+          <ul class="gap-list">
+            <li>Franchise org → hundreds of stores is the #1 challenge to manage</li>
+            <li>22K SKUs, ~20 near-identical fryers — biggest user friction</li>
+            <li>CS team re-keys phone &amp; email orders directly into NetSuite</li>
+            <li>Quotes, approvals &amp; user admin handled manually / off-platform</li>
+            <li>No native AI search; product findability blocks self-serve</li>
+            <li>Largest accounts default back to phone &amp; PO</li>
+          </ul>
+        </div>
+        <div class="gap-col gap-col--shopify">
+          <div class="gap-eyebrow">With Shopify B2B</div>
+          <div class="gap-price">70% online</div>
+          <div class="gap-price-sub">self-serve ordering, terms &amp; reorder</div>
+          <div class="gap-annual">≈ <strong id="gap-shopify-benefit">$9.0M</strong> / year total benefit · GMV uplift + recovered labor</div>
+          <ul class="gap-list">
+            <li>Native Companies + Locations — 513 orgs / ~19K stores in one hierarchy</li>
+            <li>Brand-scoped catalogs &amp; price lists (a KFC buyer sees only KFC items)</li>
+            <li>AI / semantic search across 22K SKUs — products become findable</li>
+            <li>Self-serve reorder, quick order &amp; CSV upload cut CSR touchpoints</li>
+            <li>Native B2B payment terms (Net 30 + CIA auto-hold)</li>
+            <li>Bidirectional NetSuite sync via Celigo / middleware</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gap-delta">
+        <div>
+          <div class="gap-delta-eyebrow">The Opportunity</div>
+          <div class="gap-delta-head">Unlock <span class="num" id="gap-savings">$9.0M</span> / year in total benefit while hitting the adoption goal.</div>
+        </div>
+        <div class="gap-delta-sub"><strong id="gap-gmv">$8.9M</strong> in incremental GMV from reorder uplift, plus <strong id="gap-labor">$67K</strong> in recovered manual-order labor as orders shift to self-serve.</div>
+      </div>
+
+      <div class="gap-chart">
+        <div class="gap-chart-eyebrow">Cumulative Net Benefit · 3-Year View</div>
+        <div class="gap-chart-head">The investment is recovered in the first month — then it compounds.</div>
+        <div class="gap-chart-sub">A one-time implementation plus a transparent Shopify Plus platform fee is dwarfed by the annual benefit. After break-even, every additional month of self-serve adoption and reorder frequency compounds straight into the bottom line. <strong>Platform &amp; implementation pricing to be confirmed by the Shopify partner team.</strong></div>
+
+        <div class="gap-chart-stats">
+          <div class="gap-chart-stat">
+            <div class="lbl tip-wrap">Payback<span class="tip-icon" tabindex="0">i</span><div class="tip-box" id="tip-gap-crossover"></div></div>
+            <div class="val"><span id="gap-payback-mo">&lt;1</span> month</div>
+          </div>
+          <div class="gap-chart-stat">
+            <div class="lbl tip-wrap">3-Year Net Benefit<span class="tip-icon" tabindex="0">i</span><div class="tip-box" id="tip-gap-5yr"></div></div>
+            <div class="val" id="gap-3yr-net">$26.7M</div>
+          </div>
+          <div class="gap-chart-stat">
+            <div class="lbl tip-wrap">Annual Benefit<span class="tip-icon" tabindex="0">i</span><div class="tip-box" id="tip-gap-gap"></div></div>
+            <div class="val" id="gap-annual-benefit">$9.0M</div>
+          </div>
+        </div>
+
+        <div class="gap-chart-canvas-wrap"><canvas id="chartPlatformCumulative"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── ADDITIONAL ROI IMPACT ─── -->
+  <div id="drivers">
+    <div class="section-label">Where the Value Comes From</div>
+    <div class="drivers-list">
+      <div class="driver-item">
+        <div class="driver-icon">🛒</div>
+        <div class="driver-text">
+          <div class="dt">Self-Serve Order Adoption</div>
+          <div class="ds">Store managers and franchise buyers place their own orders through a company-account portal. Adoption climbs from 48% toward the 70% goal, and CSR workload on routine orders drops.</div>
+        </div>
+      </div>
+      <div class="driver-item">
+        <div class="driver-icon">🔁</div>
+        <div class="driver-text">
+          <div class="dt">Reorder Frequency Uplift</div>
+          <div class="ds">Saved carts, quick reorder, and frictionless checkout drive more frequent purchases — compounding GMV across the existing franchise base of ~19,000 stores.</div>
+        </div>
+      </div>
+      <div class="driver-item">
+        <div class="driver-icon">🔍</div>
+        <div class="driver-text">
+          <div class="dt">Product Findability</div>
+          <div class="ds">AI / semantic search and Search &amp; Discovery cut through 22K SKUs and ~20 near-identical fryers — the single biggest source of buyer friction today.</div>
+        </div>
+      </div>
+      <div class="driver-item">
+        <div class="driver-icon">💳</div>
+        <div class="driver-text">
+          <div class="dt">Payment Terms &amp; Modernization</div>
+          <div class="ds">Native B2B Net 30 + Cash-in-Advance with auto-hold on unpaid CIA orders. Shopify Payments + ACH (capped $7.50/order) remains an option alongside the existing Paystand path.</div>
+        </div>
+      </div>
+      <div class="driver-item">
+        <div class="driver-icon">🏢</div>
+        <div class="driver-text">
+          <div class="dt">Franchise Scale, Natively</div>
+          <div class="ds">Companies + Locations model 513 franchisee orgs and ~19,000 stores in one hierarchy, with brand-scoped catalogs so each buyer sees only approved items.</div>
+        </div>
+      </div>
+      <div class="driver-item">
+        <div class="driver-icon">⏱️</div>
+        <div class="driver-text">
+          <div class="dt">CSR Capacity Unlocked</div>
+          <div class="ds">As self-serve adoption rises, the 10-person CS team stops re-keying routine orders into NetSuite and redirects time to spec items, walk-in quotes, and high-value accounts.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /tab-overview -->
+
+  <div id="tab-model" class="tab-panel" role="tabpanel">
+
+  <!-- ─── STEP 1 — BENCHMARKS ─── -->
+  <div id="benchmarks">
+    <div class="section-label">Step 1 — Shopify B2B Benchmarks</div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:6px">What Shopify B2B delivers — across customers</div>
+      <div class="card-sub" style="margin-bottom:24px">Industry benchmarks observed across Shopify B2B merchants. These inform the editable uplift assumptions below.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+        <div style="background:var(--green-dark);border:1px solid var(--green-mid);border-radius:12px;padding:24px 24px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green-pale);margin-bottom:10px;opacity:0.85">Self-Serve Adoption</div>
+          <div style="font-size:44px;font-weight:800;letter-spacing:-2px;color:var(--green-pale);line-height:1">33%</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:10px;line-height:1.5">of orders shift to self-serve <strong style="color:#fff">within 6 months</strong> of go-live</div>
+        </div>
+        <div style="background:var(--green-dark);border:1px solid var(--green-mid);border-radius:12px;padding:24px 24px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green-pale);margin-bottom:10px;opacity:0.85">Reorder Frequency</div>
+          <div style="font-size:44px;font-weight:800;letter-spacing:-2px;color:var(--green-pale);line-height:1">22%</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:10px;line-height:1.5">increase in reorder frequency driven by <strong style="color:#fff">frictionless checkout</strong></div>
+        </div>
+        <div style="background:var(--green-dark);border:1px solid var(--green-mid);border-radius:12px;padding:24px 24px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green-pale);margin-bottom:10px;opacity:0.85">GMV per Buyer (AOV)</div>
+          <div style="font-size:44px;font-weight:800;letter-spacing:-2px;color:var(--green-pale);line-height:1">20%</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:10px;line-height:1.5">increase in GMV per buyer via <strong style="color:#fff">product discovery &amp; cross-sell</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── STEP 2 — INPUTS ─── -->
+  <div id="inputs">
+    <div class="section-label">Step 2 — Business Data Inputs</div>
+    <div class="card">
+
+      <div class="input-note">
+        <span>✎</span><span>Yellow fields are editable — all results, charts &amp; the 3-year table update live. Defaults are RSCS's 2025 averages.</span>
+      </div>
+
+      <!-- B2B Operations -->
+      <div class="subsection-title">B2B Operations (2025 averages)</div>
+      <div class="inputs-grid">
+        <div class="input-field">
+          <label>Total B2B Orders / Month</label>
+          <input type="text" inputmode="numeric" id="total-orders" value="2,889" oninput="recalc()" />
+          <div class="unit">all B2B orders</div>
+        </div>
+        <div class="input-field">
+          <label>Average B2B Order Value</label>
+          <input type="text" inputmode="numeric" id="aov" value="2,229" oninput="recalc()" />
+          <div class="unit">USD</div>
+        </div>
+        <div class="input-field">
+          <label>Web Orders / Month</label>
+          <input type="text" inputmode="numeric" id="web-orders" value="1,382" oninput="recalc()" />
+          <div class="unit">orders placed online today</div>
+        </div>
+        <div class="input-field">
+          <label>Web Order Size</label>
+          <input type="text" inputmode="numeric" id="web-aov" value="2,451" oninput="recalc()" />
+          <div class="unit">USD · avg online order</div>
+        </div>
+      </div>
+
+      <!-- Manual Order / Labor -->
+      <div class="subsection-title">Manual Order Handling</div>
+      <div class="inputs-grid">
+        <div class="input-field">
+          <label>% Orders Requiring Manual Entry</label>
+          <input type="number" id="manual-pct" value="52" step="1" oninput="recalc()" />
+          <div class="unit">% keyed by CS team today</div>
+        </div>
+        <div class="input-field">
+          <label>Minutes per Manual Order</label>
+          <input type="number" id="min-per-order" value="10" step="1" oninput="recalc()" />
+          <div class="unit">avg handling time</div>
+        </div>
+        <div class="input-field">
+          <label>Fully-Loaded Labor Rate</label>
+          <input type="text" inputmode="numeric" id="labor-rate" value="52.91" oninput="recalc()" />
+          <div class="unit">USD / hour</div>
+        </div>
+        <div class="input-field">
+          <label># of CSRs</label>
+          <input type="number" id="csrs" value="10" step="1" oninput="recalc()" />
+          <div class="unit">customer support team</div>
+        </div>
+      </div>
+
+      <!-- Costs -->
+      <div class="subsection-title">Investment</div>
+      <div class="inputs-grid">
+        <div class="input-field">
+          <label>One-Time Implementation</label>
+          <input type="text" inputmode="numeric" id="impl-cost" value="250,000" oninput="recalc()" />
+          <div class="unit">estimate — to be scoped by partner</div>
+        </div>
+        <div class="input-field">
+          <label>Shopify Plus Platform Fee</label>
+          <input type="text" inputmode="numeric" id="platform-fee-mo" value="2,300" oninput="recalc()" />
+          <div class="unit">USD / mo · starting at; final pricing on annual revenue</div>
+        </div>
+        <div class="input-field">
+          <label>Current Payment Rate (cards)</label>
+          <div class="input-display input-display--current">~3.00%</div>
+          <div class="unit">most volume is already ACH / check</div>
+        </div>
+        <div class="input-field">
+          <label>Shopify Payments + ACH</label>
+          <div class="input-display input-display--shopify">ACH &lt;0.5% · $7.50 cap</div>
+          <div class="unit">optional — alongside Paystand path</div>
+        </div>
+      </div>
+
+      <!-- Shopify Uplift Assumptions -->
+      <div style="margin-top:28px">
+        <div class="card-title" style="font-size:15px">Shopify Uplift Assumptions</div>
+        <div class="uplift-grid">
+          <div class="uplift-item">
+            <label>Online Adoption Goal</label>
+            <input type="number" id="adoption-goal" value="70" step="1" oninput="recalc()" />
+            <div class="unit" style="font-size:11px;color:var(--gray);margin-top:4px">% of orders self-serve (today 48%)</div>
+          </div>
+          <div class="uplift-item">
+            <label>Reorder Frequency Uplift</label>
+            <input type="number" id="reorder-uplift" value="22" step="1" oninput="recalc()" />
+            <div class="unit" style="font-size:11px;color:var(--gray);margin-top:4px">% increase in web GMV</div>
+          </div>
+          <div class="uplift-item">
+            <label>AOV Uplift</label>
+            <input type="number" id="aov-uplift" value="0" step="1" oninput="recalc()" />
+            <div class="unit" style="font-size:11px;color:var(--gray);margin-top:4px">% increase in AOV (benchmark up to 20%)</div>
+          </div>
+        </div>
+        <input type="hidden" id="adoption-today" value="48" />
+      </div>
+
+      <button class="recalc-btn" onclick="resetInputs()">↺ Reset to Defaults</button>
+    </div>
+  </div>
+
+  <!-- ─── STEP 3 — KEY RESULTS ─── -->
+  <div id="results">
+    <div class="section-label">Step 3 — Results at a Glance</div>
+    <div class="metrics-row">
+      <div class="metric-card green">
+        <div class="m-label">Annual GMV Uplift</div>
+        <div class="tip-wrap">
+          <div class="m-val" id="r-gmv-uplift">$8.9M</div>
+          <span class="tip-icon" tabindex="0">i</span>
+          <div class="tip-box" id="tip-gmv-uplift"></div>
+        </div>
+        <div class="m-sub">Reorder + AOV lift on web GMV</div>
+      </div>
+      <div class="metric-card green">
+        <div class="m-label">Annual Labor Savings</div>
+        <div class="tip-wrap">
+          <div class="m-val" id="r-labor-save">$67K</div>
+          <span class="tip-icon" tabindex="0">i</span>
+          <div class="tip-box" id="tip-labor-save"></div>
+        </div>
+        <div class="m-sub" id="r-labor-sub">Recovered as orders go self-serve</div>
+      </div>
+      <div class="metric-card blue">
+        <div class="m-label">Total Annual Benefit</div>
+        <div class="tip-wrap">
+          <div class="m-val" id="r-total-benefit">$9.0M</div>
+          <span class="tip-icon" tabindex="0">i</span>
+          <div class="tip-box" id="tip-total-benefit"></div>
+        </div>
+        <div class="m-sub">GMV uplift + labor savings</div>
+      </div>
+      <div class="metric-card orange">
+        <div class="m-label">Payback Period</div>
+        <div class="tip-wrap">
+          <div class="m-val" id="r-payback">&lt;1 mo</div>
+          <span class="tip-icon" tabindex="0">i</span>
+          <div class="tip-box" id="tip-payback"></div>
+        </div>
+        <div class="m-sub">Break-even timeline</div>
+      </div>
+      <div class="metric-card dark">
+        <div class="m-label">3-Year Net Benefit</div>
+        <div class="tip-wrap">
+          <div class="m-val" id="r-3yr-net">$26.7M</div>
+          <span class="tip-icon" tabindex="0">i</span>
+          <div class="tip-box" id="tip-3yr-net"></div>
+        </div>
+        <div class="m-sub">After all costs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CHARTS ─── -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Net Benefit Over 3 Years</h3>
+      <p>Annual net benefit after all costs</p>
+      <div class="chart-wrap"><canvas id="chartBenefit"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Monthly Online GMV — Today vs Goal</h3>
+      <p>GMV transacting online at 48% today vs the 70% adoption goal</p>
+      <div class="chart-wrap"><canvas id="chartCost"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ─── STEP 4 — 3-YEAR ROI TABLE ─── -->
+  <div id="roi-table">
+    <div class="section-label">Step 4 — 3-Year ROI Summary</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="roi-table-wrap">
+        <table class="roi-summary-table">
+          <thead>
+            <tr>
+              <th>Line Item</th>
+              <th>Year 1</th>
+              <th>Year 2</th>
+              <th>Year 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Annual GMV Uplift</td>
+              <td id="t-gmv-1">$8.9M</td>
+              <td id="t-gmv-2">$8.9M</td>
+              <td id="t-gmv-3">$8.9M</td>
+            </tr>
+            <tr>
+              <td>Manual Order Labor Savings</td>
+              <td id="t-labor-1">$67K</td>
+              <td id="t-labor-2">$67K</td>
+              <td id="t-labor-3">$67K</td>
+            </tr>
+            <tr class="subtotal">
+              <td>Total Annual Benefit</td>
+              <td id="t-benefit-1">$9.0M</td>
+              <td id="t-benefit-2">$9.0M</td>
+              <td id="t-benefit-3">$9.0M</td>
+            </tr>
+            <tr class="cost">
+              <td>Shopify Platform Fee</td>
+              <td id="t-platform-1">$28K</td>
+              <td id="t-platform-2">$28K</td>
+              <td id="t-platform-3">$28K</td>
+            </tr>
+            <tr class="cost">
+              <td>One-Time Implementation (Year 1 only)</td>
+              <td id="t-impl">$250K</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr class="subtotal cost">
+              <td>Total Cost</td>
+              <td id="t-cost-1">$278K</td>
+              <td id="t-cost-2">$28K</td>
+              <td id="t-cost-3">$28K</td>
+            </tr>
+            <tr class="highlight">
+              <td>Net Benefit</td>
+              <td id="t-net-1">$8.7M</td>
+              <td id="t-net-2">$9.0M</td>
+              <td id="t-net-3">$9.0M</td>
+            </tr>
+            <tr>
+              <td>Cumulative ROI</td>
+              <td><span class="roi-badge" id="t-roi-1">31×</span></td>
+              <td><span class="roi-badge" id="t-roi-2">58×</span></td>
+              <td><span class="roi-badge" id="t-roi-3">80×</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:14px 20px;font-size:12px;color:var(--gray);background:var(--gray-light);border-top:1px solid var(--border)">
+        GMV uplift reflects incremental top-line GMV (not margin). Platform &amp; implementation figures are placeholders to be confirmed by the Shopify partner team.
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /tab-model -->
+
+  <div id="tab-gain" class="tab-panel" role="tabpanel">
+
+  <!-- ─── QUALITATIVE ROI DRIVERS ─── -->
+  <div id="qual-drivers">
+    <div class="section-label">Current State vs. Shopify Gain</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="roi-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%">Driver</th>
+              <th style="width:38%">TODAY — Current State</th>
+              <th style="width:38%">WITH SHOPIFY — The Gain</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700">Parent-Child Account Hierarchy</td>
+              <td style="color:var(--gray)">Franchisee org → hundreds of stores is RSCS's #1 challenge. 513 franchise organizations span ~19,000 stores, and account setup lives in NetSuite with manual provisioning.</td>
+              <td style="color:var(--green);font-weight:500">Native Companies + Locations (up to 10K locations/company) model the full franchise tree. Brand-scoped catalogs &amp; price lists mean a KFC buyer sees only KFC-approved items.</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">Product Findability</td>
+              <td style="color:var(--gray)">22K SKUs with ~20 near-identical fryers is the single biggest source of user friction. Buyers rely on keyword search and category browse to find the right part.</td>
+              <td style="color:var(--green);font-weight:500">AI / semantic search plus Search &amp; Discovery surface the right SKU fast, with spec sheets and drawings attached to product records — removing the top blocker to self-serve.</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">Manual Order Entry &amp; CSR Load</td>
+              <td style="color:var(--gray)">52% of orders need manual intervention — the CS team re-keys phone &amp; email orders directly into NetSuite at ~10 minutes each, roughly $159K/year in labor that grows with volume.</td>
+              <td style="color:var(--green);font-weight:500">Self-serve reorder, quick order &amp; CSV upload move routine orders online. Unlimited CSR seats with role-scoped access and Sidekick let the 10-person team shift to spec items &amp; high-value accounts.</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">Payments &amp; Terms</td>
+              <td style="color:var(--gray)">Card volume runs ~3%; Net 30 and Cash-in-Advance are managed manually. Paystand is mid-implementation on a ~3-year contract, valued for $0-fee bank-to-bank transfer.</td>
+              <td style="color:var(--green);font-weight:500">Native B2B payment terms with auto-hold on unpaid CIA orders. Shopify Payments + ACH (capped $7.50/order, &lt;0.5%) is available as an option alongside the existing Paystand path — one admin view for orders, payouts &amp; recon.</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">NetSuite Sync &amp; Scale</td>
+              <td style="color:var(--gray)">Customer, pricing &amp; product data live in NetSuite with a custom SCA storefront on top. Bundling isn't possible today, forcing manual orders; sync &amp; edits are handled NetSuite-side.</td>
+              <td style="color:var(--green);font-weight:500">Bidirectional NetSuite sync via OOB connector / Celigo middleware (orders near real-time, pricing in daily batches). Shopify Bundles, gated access, and order-approval flows scale to 513 orgs / 19K stores / 22K SKUs natively.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /tab-gain -->
+
+</main>
+
+<footer>
+  <p>Prepared for <strong style="color:#fff">Restaurant Supply Chain Solutions</strong> in partnership with <strong style="color:var(--green-pale)">Shopify B2B</strong> &nbsp;·&nbsp; For discussion purposes only &nbsp;·&nbsp; <a href="https://www.shopify.com/plus/solutions/b2b-ecommerce">Learn more at shopify.com/b2b</a></p>
+</footer>
+
+<script>
+  const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  const fmtBig = (n) => {
+    const a = Math.abs(n);
+    if (a >= 1_000_000) return '$' + (n/1_000_000).toFixed(1) + 'M';
+    if (a >= 1_000) return '$' + Math.round(n/1000) + 'K';
+    return '$' + Math.round(n);
+  };
+  const get = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return 0;
+    const raw = String(el.value).trim().replace(/[,$\s]/g, '');
+    const m = raw.match(/^(-?[\d.]+)([mMkK])?$/);
+    if (!m) return 0;
+    const n = parseFloat(m[1]) || 0;
+    const suf = (m[2] || '').toLowerCase();
+    if (suf === 'm') return n * 1_000_000;
+    if (suf === 'k') return n * 1_000;
+    return n;
+  };
+
+  const DEFAULTS = {
+    'total-orders': '2,889', 'aov': '2,229',
+    'web-orders': '1,382', 'web-aov': '2,451',
+    'manual-pct': 52, 'min-per-order': 10, 'labor-rate': '52.91', 'csrs': 10,
+    'impl-cost': '250,000', 'platform-fee-mo': '2,300',
+    'adoption-goal': 70, 'reorder-uplift': 22, 'aov-uplift': 0,
+    'adoption-today': 48
+  };
+
+  function resetInputs() {
+    Object.entries(DEFAULTS).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    });
+    recalc();
+  }
+
+  let chartBenefit, chartCost, chartPlatformCumulative;
+
+  function buildCharts(d) {
+    if (chartBenefit) chartBenefit.destroy();
+    if (chartCost) chartCost.destroy();
+    if (chartPlatformCumulative) chartPlatformCumulative.destroy();
+
+    const grid = 'rgba(0,0,0,.06)';
+    const green = '#4a7c1f';
+    const greenDark = '#1f2e22';
+    const greenLight = '#799102';
+    const red = '#b91c1c';
+
+    chartBenefit = new Chart(document.getElementById('chartBenefit'), {
+      type: 'bar',
+      data: {
+        labels: ['Year 1', 'Year 2', 'Year 3'],
+        datasets: [{
+          label: 'Net Benefit',
+          data: [d.netY1, d.netY2, d.netY3],
+          backgroundColor: [d.netY1 >= 0 ? green : red, greenLight, greenDark],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false },
+          tooltip: { callbacks: { label: ctx => fmtBig(ctx.parsed.y) } } },
+        scales: {
+          x: { grid: { color: grid } },
+          y: { grid: { color: grid }, ticks: { callback: v => '$' + (v/1_000_000).toFixed(1) + 'M' } }
+        }
+      }
+    });
+
+    chartCost = new Chart(document.getElementById('chartCost'), {
+      type: 'bar',
+      data: {
+        labels: ['Today (48%)', 'Goal (70%)'],
+        datasets: [{
+          label: 'Monthly Online GMV',
+          data: [d.onlineGMVtoday, d.onlineGMVgoal],
+          backgroundColor: ['rgba(31,46,34,0.35)', greenDark],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false },
+          tooltip: { callbacks: { label: ctx => fmtBig(ctx.parsed.y) + ' / mo' } } },
+        scales: {
+          x: { grid: { color: grid } },
+          y: { grid: { color: grid }, ticks: { callback: v => '$' + (v/1_000_000).toFixed(1) + 'M' } }
+        }
+      }
+    });
+
+    // Cumulative 3-year: benefit vs investment
+    chartPlatformCumulative = new Chart(document.getElementById('chartPlatformCumulative'), {
+      type: 'line',
+      data: {
+        labels: ['Today', 'Yr 1', 'Yr 2', 'Yr 3'],
+        datasets: [
+          {
+            label: 'Cumulative Net Benefit',
+            data: [0, d.cumNetY1, d.cumNetY2, d.cumNetY3],
+            borderColor: greenDark,
+            backgroundColor: 'rgba(31,46,34,0.08)',
+            borderWidth: 2.5, fill: true, tension: 0.15,
+            pointRadius: 4, pointBackgroundColor: greenDark, pointBorderColor: '#fff', pointBorderWidth: 2
+          },
+          {
+            label: 'Cumulative Investment',
+            data: [0, d.cumCostY1, d.cumCostY2, d.cumCostY3],
+            borderColor: red,
+            backgroundColor: 'rgba(185,28,28,0.06)',
+            borderWidth: 2.5, fill: true, tension: 0.15,
+            pointRadius: 4, pointBackgroundColor: red, pointBorderColor: '#fff', pointBorderWidth: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, padding: 14 } },
+          tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + fmtBig(ctx.parsed.y) } }
+        },
+        scales: {
+          x: { grid: { color: grid } },
+          y: { grid: { color: grid }, ticks: { callback: v => '$' + (v/1_000_000).toFixed(0) + 'M' },
+            title: { display: true, text: 'Cumulative $', font: { size: 11, weight: '600' }, color: '#6b7280' } }
+        }
+      }
+    });
+  }
+
+  function recalc() {
+    // ── Inputs ──
+    const totalOrders = get('total-orders');
+    const aov         = get('aov');
+    const webOrders   = get('web-orders');
+    const webAov      = get('web-aov');
+
+    const manualPct   = get('manual-pct') / 100;
+    const minPerOrder = get('min-per-order');
+    const laborRate   = get('labor-rate');
+
+    const implCost    = get('impl-cost');
+    const platformMo  = get('platform-fee-mo');
+
+    const adoptToday  = get('adoption-today') / 100;
+    const adoptGoal   = get('adoption-goal') / 100;
+    const reorderPct  = get('reorder-uplift') / 100;
+    const aovPct      = get('aov-uplift') / 100;
+
+    // ── Derived GMV ──
+    const totalGMVmo    = totalOrders * aov;          // total monthly B2B GMV
+    const webGMVmo      = webOrders * webAov;          // online GMV today
+    const webGMVyr      = webGMVmo * 12;
+    const onlineGMVtoday = webGMVmo;
+    const onlineGMVgoal  = totalGMVmo * adoptGoal;     // GMV online at adoption goal
+
+    // ── GMV uplift (reorder + AOV on web base — matches source sheet web × 1.22) ──
+    const gmvUplift = webGMVyr * ((1 + reorderPct) * (1 + aovPct) - 1);
+
+    // ── Labor savings ──
+    const manualOrdersMo   = totalOrders * manualPct;
+    const currentLaborYr   = manualOrdersMo * (minPerOrder / 60) * laborRate * 12;
+    const ordersShiftedMo  = totalOrders * Math.max(0, adoptGoal - adoptToday);
+    const laborSavings     = ordersShiftedMo * (minPerOrder / 60) * laborRate * 12;
+
+    // ── Totals ──
+    const totalBenefit = gmvUplift + laborSavings;
+
+    const platformYr = platformMo * 12;
+    const costY1 = platformYr + implCost;
+    const costY2 = platformYr;
+    const costY3 = platformYr;
+
+    const netY1 = totalBenefit - costY1;
+    const netY2 = totalBenefit - costY2;
+    const netY3 = totalBenefit - costY3;
+
+    const cumCostY1 = costY1;
+    const cumCostY2 = costY1 + costY2;
+    const cumCostY3 = costY1 + costY2 + costY3;
+    const cumNetY1 = totalBenefit - cumCostY1;
+    const cumNetY2 = totalBenefit * 2 - cumCostY2;
+    const cumNetY3 = totalBenefit * 3 - cumCostY3;
+
+    const roiY1 = cumCostY1 > 0 ? cumNetY1 / cumCostY1 : 0;
+    const roiY2 = cumCostY2 > 0 ? cumNetY2 / cumCostY2 : 0;
+    const roiY3 = cumCostY3 > 0 ? cumNetY3 / cumCostY3 : 0;
+
+    const paybackMo = totalBenefit > 0 ? costY1 / (totalBenefit / 12) : 999;
+    const paybackTxt = paybackMo < 1 ? '<1 mo' : Math.round(paybackMo) + ' mo';
+
+    const row = (lbl, val) => `<div class="tip-row"><span class="tip-lbl">${lbl}</span><span class="tip-val">${val}</span></div>`;
+
+    // ── Hero ──
+    document.getElementById('h-gmv-uplift').textContent = fmtBig(gmvUplift);
+    document.getElementById('h-3yr-net').textContent = fmtBig(cumNetY3);
+    document.getElementById('h-adoption').textContent = Math.round(adoptToday*100) + '% → ' + Math.round(adoptGoal*100) + '%';
+    document.getElementById('h-payback').textContent = paybackTxt;
+
+    // ── Opportunity panel ──
+    document.getElementById('gap-current-labor').textContent = fmtBig(currentLaborYr);
+    document.getElementById('gap-shopify-benefit').textContent = fmtBig(totalBenefit);
+    document.getElementById('gap-savings').textContent = fmtBig(totalBenefit);
+    document.getElementById('gap-gmv').textContent = fmtBig(gmvUplift);
+    document.getElementById('gap-labor').textContent = fmtBig(laborSavings);
+    document.getElementById('gap-payback-mo').textContent = paybackMo < 1 ? '<1' : Math.round(paybackMo);
+    document.getElementById('gap-3yr-net').textContent = fmtBig(cumNetY3);
+    document.getElementById('gap-annual-benefit').textContent = fmtBig(totalBenefit);
+
+    document.getElementById('tip-gap-crossover').innerHTML =
+      row('Year 1 investment', fmt(costY1)) +
+      row('Monthly benefit', fmt(totalBenefit / 12)) +
+      row('Payback', paybackMo.toFixed(1) + ' months') +
+      `<div class="tip-formula">Payback = Year 1 cost ÷ (annual benefit ÷ 12)</div>`;
+
+    document.getElementById('tip-gap-5yr').innerHTML =
+      row('3-yr total benefit', fmt(totalBenefit * 3)) +
+      row('3-yr total cost', fmt(cumCostY3)) +
+      row('3-yr net benefit', fmt(cumNetY3)) +
+      `<div class="tip-formula">Net = (annual benefit × 3) − (implementation + platform × 3)</div>`;
+
+    document.getElementById('tip-gap-gap').innerHTML =
+      row('GMV uplift', fmt(gmvUplift)) +
+      row('Labor savings', fmt(laborSavings)) +
+      row('Total annual benefit', fmt(totalBenefit)) +
+      `<div class="tip-formula">Total = GMV uplift + manual-order labor savings</div>`;
+
+    // ── Results cards ──
+    document.getElementById('r-gmv-uplift').textContent = fmtBig(gmvUplift);
+    document.getElementById('r-labor-save').textContent = fmtBig(laborSavings);
+    document.getElementById('r-labor-sub').textContent = 'of ' + fmtBig(currentLaborYr) + ' manual labor today';
+    document.getElementById('r-total-benefit').textContent = fmtBig(totalBenefit);
+    document.getElementById('r-payback').textContent = paybackTxt;
+    document.getElementById('r-3yr-net').textContent = fmtBig(cumNetY3);
+
+    // ── Tooltips ──
+    document.getElementById('tip-gmv-uplift').innerHTML =
+      row('Web GMV / month', fmt(webGMVmo)) +
+      row('Web GMV / year', fmt(webGMVyr)) +
+      row('Reorder uplift', '+' + (reorderPct*100).toFixed(0) + '%') +
+      row('AOV uplift', '+' + (aovPct*100).toFixed(0) + '%') +
+      row('Incremental GMV', fmt(gmvUplift)) +
+      `<div class="tip-formula">Uplift = web GMV/yr × [(1+reorder%)(1+AOV%) − 1]. Top-line GMV, not margin.</div>`;
+
+    document.getElementById('tip-labor-save').innerHTML =
+      row('Manual orders / month', Math.round(manualOrdersMo).toLocaleString()) +
+      row('Current manual labor / yr', fmt(currentLaborYr)) +
+      row('Orders shifted self-serve', Math.round(ordersShiftedMo).toLocaleString() + ' / mo') +
+      row('Labor recovered / yr', fmt(laborSavings)) +
+      `<div class="tip-formula">Savings = orders shifted (${Math.round((adoptGoal-adoptToday)*100)}% of total) × ${minPerOrder} min × $${laborRate}/hr × 12</div>`;
+
+    document.getElementById('tip-total-benefit').innerHTML =
+      row('GMV uplift', fmt(gmvUplift)) +
+      row('Labor savings', fmt(laborSavings)) +
+      row('Total annual benefit', fmt(totalBenefit)) +
+      `<div class="tip-formula">Total = GMV uplift + labor savings</div>`;
+
+    document.getElementById('tip-payback').innerHTML =
+      row('Year 1 cost', fmt(costY1)) +
+      row('  implementation', fmt(implCost)) +
+      row('  platform (annual)', fmt(platformYr)) +
+      row('Monthly benefit', fmt(totalBenefit / 12)) +
+      row('Payback', paybackMo.toFixed(1) + ' months') +
+      `<div class="tip-formula">Payback = Y1 cost ÷ (annual benefit ÷ 12)</div>`;
+
+    document.getElementById('tip-3yr-net').innerHTML =
+      row('3-yr benefit', fmt(totalBenefit * 3)) +
+      row('3-yr cost', fmt(cumCostY3)) +
+      row('3-yr net benefit', fmt(cumNetY3)) +
+      row('Cumulative ROI', roiY3.toFixed(0) + '×') +
+      `<div class="tip-formula">Net = 3 × annual benefit − total 3-yr cost</div>`;
+
+    // ── 3-Year Table ──
+    const setT = (id, v) => document.getElementById(id).textContent = v;
+    setT('t-gmv-1', fmtBig(gmvUplift)); setT('t-gmv-2', fmtBig(gmvUplift)); setT('t-gmv-3', fmtBig(gmvUplift));
+    setT('t-labor-1', fmtBig(laborSavings)); setT('t-labor-2', fmtBig(laborSavings)); setT('t-labor-3', fmtBig(laborSavings));
+    setT('t-benefit-1', fmtBig(totalBenefit)); setT('t-benefit-2', fmtBig(totalBenefit)); setT('t-benefit-3', fmtBig(totalBenefit));
+    setT('t-platform-1', fmtBig(platformYr)); setT('t-platform-2', fmtBig(platformYr)); setT('t-platform-3', fmtBig(platformYr));
+    setT('t-impl', fmtBig(implCost));
+    setT('t-cost-1', fmtBig(costY1)); setT('t-cost-2', fmtBig(costY2)); setT('t-cost-3', fmtBig(costY3));
+    setT('t-net-1', fmtBig(netY1)); setT('t-net-2', fmtBig(netY2)); setT('t-net-3', fmtBig(netY3));
+    setT('t-roi-1', Math.round(roiY1) + '×'); setT('t-roi-2', Math.round(roiY2) + '×'); setT('t-roi-3', Math.round(roiY3) + '×');
+
+    // ── Charts ──
+    buildCharts({ netY1, netY2, netY3, cumNetY1, cumNetY2, cumNetY3, cumCostY1, cumCostY2, cumCostY3, onlineGMVtoday, onlineGMVgoal });
+  }
+
+  recalc();
+
+  // ── Tabs ──
+  const MODEL_IDS = new Set(['benchmarks', 'inputs', 'results', 'roi-table']);
+  const GAIN_IDS  = new Set(['qual-drivers']);
+  function activateTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      const match = b.dataset.tab === tabId;
+      b.classList.toggle('active', match);
+      b.setAttribute('aria-selected', match);
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'tab-' + tabId);
+    });
+    requestAnimationFrame(() => {
+      if (chartPlatformCumulative) chartPlatformCumulative.resize();
+      if (chartBenefit) chartBenefit.resize();
+      if (chartCost) chartCost.resize();
+    });
+  }
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      const target = (a.getAttribute('href') || '').replace('#', '');
+      let tab = 'overview';
+      if (MODEL_IDS.has(target)) tab = 'model';
+      else if (GAIN_IDS.has(target)) tab = 'gain';
+      activateTab(tab);
+    });
+  });
+</script>
+</body>
+</html>
