@@ -359,10 +359,10 @@
 <div class="hero">
   <div class="hero-eyebrow">Shopify × Restaurant Supply Chain Solutions · B2B Re-Platform</div>
   <h1>Hit the <span>70% online adoption</span> goal — and grow GMV doing it.</h1>
-  <p>RSCS runs 22K SKUs across 513 franchisee organizations and ~19,000 stores, with more than half of orders still keyed in by hand. Shopify B2B unifies the franchise hierarchy, makes products findable, and shifts ordering to self-serve — recovering labor and compounding GMV on the existing base.</p>
+  <p>RSCS runs 22K SKUs across 513 franchisee organizations and ~19,000 stores, with more than half of orders still keyed in by hand. Shopify B2B unifies the franchise hierarchy, makes products findable, and shifts ordering to self-serve — moving ~$18.6M of GMV online and recovering manual-order labor.</p>
   <div class="hero-stats">
-    <div class="hero-stat"><div class="val" id="h-gmv-uplift">$8.9M</div><div class="lbl">Annual GMV Uplift</div></div>
-    <div class="hero-stat"><div class="val" id="h-3yr-net">$26.7M</div><div class="lbl">3-Year Net Benefit</div></div>
+    <div class="hero-stat"><div class="val" id="h-gmv-uplift">$18.6M</div><div class="lbl">Annual GMV Uplift</div></div>
+    <div class="hero-stat"><div class="val" id="h-3yr-net">$55.4M</div><div class="lbl">3-Year Net Benefit</div></div>
     <div class="hero-stat"><div class="val" id="h-adoption">48% → 70%</div><div class="lbl">Online Adoption Goal</div></div>
     <div class="hero-stat"><div class="val" id="h-payback">&lt;1 mo</div><div class="lbl">Payback Period</div></div>
   </div>
@@ -401,7 +401,7 @@
           <div class="gap-eyebrow">With Shopify B2B</div>
           <div class="gap-price">70% online</div>
           <div class="gap-price-sub">self-serve ordering, terms &amp; reorder</div>
-          <div class="gap-annual">≈ <strong id="gap-shopify-benefit">$9.0M</strong> / year total benefit · GMV uplift + recovered labor</div>
+          <div class="gap-annual">≈ <strong id="gap-shopify-benefit">$18.7M</strong> / year total benefit · GMV uplift + recovered labor</div>
           <ul class="gap-list">
             <li>Native Companies + Locations — 513 orgs / ~19K stores in one hierarchy</li>
             <li>Brand-scoped catalogs &amp; price lists (a KFC buyer sees only KFC items)</li>
@@ -415,9 +415,9 @@
       <div class="gap-delta">
         <div>
           <div class="gap-delta-eyebrow">The Opportunity</div>
-          <div class="gap-delta-head">Unlock <span class="num" id="gap-savings">$9.0M</span> / year in total benefit while hitting the adoption goal.</div>
+          <div class="gap-delta-head">Unlock <span class="num" id="gap-savings">$18.7M</span> / year in total benefit while hitting the adoption goal.</div>
         </div>
-        <div class="gap-delta-sub"><strong id="gap-gmv">$8.9M</strong> in incremental GMV from reorder uplift, plus <strong id="gap-labor">$67K</strong> in recovered manual-order labor as orders shift to self-serve.</div>
+        <div class="gap-delta-sub"><strong id="gap-gmv">$18.6M</strong> in incremental GMV brought online as adoption climbs 48% → 70%, plus <strong id="gap-labor">$67K</strong> in recovered manual-order labor as orders shift to self-serve.</div>
       </div>
 
       <div class="gap-chart">
@@ -432,11 +432,11 @@
           </div>
           <div class="gap-chart-stat">
             <div class="lbl tip-wrap">3-Year Net Benefit<span class="tip-icon" tabindex="0">i</span><div class="tip-box" id="tip-gap-5yr"></div></div>
-            <div class="val" id="gap-3yr-net">$26.7M</div>
+            <div class="val" id="gap-3yr-net">$55.4M</div>
           </div>
           <div class="gap-chart-stat">
             <div class="lbl tip-wrap">Annual Benefit<span class="tip-icon" tabindex="0">i</span><div class="tip-box" id="tip-gap-gap"></div></div>
-            <div class="val" id="gap-annual-benefit">$9.0M</div>
+            <div class="val" id="gap-annual-benefit">$18.7M</div>
           </div>
         </div>
 
@@ -592,43 +592,48 @@
           <div class="unit">estimate — to be scoped by partner</div>
         </div>
         <div class="input-field">
-          <label>Shopify Plus Platform Fee</label>
-          <input type="text" inputmode="numeric" id="platform-fee-mo" value="2,300" oninput="recalc()" />
-          <div class="unit">USD / mo · starting at; final pricing on annual revenue</div>
+          <label>Shopify Platform Rate</label>
+          <input type="text" inputmode="numeric" id="platform-rate" value="0.18" oninput="recalc()" />
+          <div class="unit">% of B2B GMV (above the $2,300/mo floor at this scale)</div>
         </div>
         <div class="input-field">
-          <label>Current Payment Rate (cards)</label>
-          <div class="input-display input-display--current">~3.00%</div>
-          <div class="unit">most volume is already ACH / check</div>
+          <label>Annual Platform Fee</label>
+          <div class="input-display input-display--shopify" id="platform-fee-display">$139K / yr</div>
+          <div class="unit">auto-calculated = B2B GMV × rate</div>
         </div>
         <div class="input-field">
-          <label>Shopify Payments + ACH</label>
-          <div class="input-display input-display--shopify">ACH &lt;0.5% · $7.50 cap</div>
-          <div class="unit">optional — alongside Paystand path</div>
+          <label>Payments</label>
+          <div class="input-display">Paystand retained</div>
+          <div class="unit">no payments saving claimed · ACH &lt;0.5% is optional upside</div>
         </div>
       </div>
 
       <!-- Shopify Uplift Assumptions -->
       <div style="margin-top:28px">
         <div class="card-title" style="font-size:15px">Shopify Uplift Assumptions</div>
-        <div class="uplift-grid">
+        <div class="card-sub" style="margin:6px 0 0">GMV uplift is driven by online adoption (channel shift). Reorder &amp; AOV are optional behavioral lifts layered on top — default 0.</div>
+        <div class="uplift-grid" style="grid-template-columns:repeat(4,1fr)">
           <div class="uplift-item">
-            <label>Online Adoption Goal</label>
+            <label>Online Adoption — Today</label>
+            <input type="number" id="adoption-today" value="48" step="1" oninput="recalc()" />
+            <div class="unit" style="font-size:11px;color:var(--gray);margin-top:4px">% of orders self-serve now</div>
+          </div>
+          <div class="uplift-item">
+            <label>Online Adoption — Goal</label>
             <input type="number" id="adoption-goal" value="70" step="1" oninput="recalc()" />
-            <div class="unit" style="font-size:11px;color:var(--gray);margin-top:4px">% of orders self-serve (today 48%)</div>
+            <div class="unit" style="font-size:11px;color:var(--gray);margin-top:4px">% target self-serve</div>
           </div>
           <div class="uplift-item">
-            <label>Reorder Frequency Uplift</label>
-            <input type="number" id="reorder-uplift" value="22" step="1" oninput="recalc()" />
-            <div class="unit" style="font-size:11px;color:var(--gray);margin-top:4px">% increase in web GMV</div>
+            <label>Reorder Uplift (optional)</label>
+            <input type="number" id="reorder-uplift" value="0" step="1" oninput="recalc()" />
+            <div class="unit" style="font-size:11px;color:var(--gray);margin-top:4px">benchmark +22%</div>
           </div>
           <div class="uplift-item">
-            <label>AOV Uplift</label>
+            <label>AOV Uplift (optional)</label>
             <input type="number" id="aov-uplift" value="0" step="1" oninput="recalc()" />
-            <div class="unit" style="font-size:11px;color:var(--gray);margin-top:4px">% increase in AOV (benchmark up to 20%)</div>
+            <div class="unit" style="font-size:11px;color:var(--gray);margin-top:4px">benchmark +20%</div>
           </div>
         </div>
-        <input type="hidden" id="adoption-today" value="48" />
       </div>
 
       <button class="recalc-btn" onclick="resetInputs()">↺ Reset to Defaults</button>
@@ -642,11 +647,11 @@
       <div class="metric-card green">
         <div class="m-label">Annual GMV Uplift</div>
         <div class="tip-wrap">
-          <div class="m-val" id="r-gmv-uplift">$8.9M</div>
+          <div class="m-val" id="r-gmv-uplift">$18.6M</div>
           <span class="tip-icon" tabindex="0">i</span>
           <div class="tip-box" id="tip-gmv-uplift"></div>
         </div>
-        <div class="m-sub">Reorder + AOV lift on web GMV</div>
+        <div class="m-sub">Incremental online GMV at 70% adoption</div>
       </div>
       <div class="metric-card green">
         <div class="m-label">Annual Labor Savings</div>
@@ -660,7 +665,7 @@
       <div class="metric-card blue">
         <div class="m-label">Total Annual Benefit</div>
         <div class="tip-wrap">
-          <div class="m-val" id="r-total-benefit">$9.0M</div>
+          <div class="m-val" id="r-total-benefit">$18.7M</div>
           <span class="tip-icon" tabindex="0">i</span>
           <div class="tip-box" id="tip-total-benefit"></div>
         </div>
@@ -678,7 +683,7 @@
       <div class="metric-card dark">
         <div class="m-label">3-Year Net Benefit</div>
         <div class="tip-wrap">
-          <div class="m-val" id="r-3yr-net">$26.7M</div>
+          <div class="m-val" id="r-3yr-net">$55.4M</div>
           <span class="tip-icon" tabindex="0">i</span>
           <div class="tip-box" id="tip-3yr-net"></div>
         </div>
@@ -718,9 +723,9 @@
           <tbody>
             <tr>
               <td>Annual GMV Uplift</td>
-              <td id="t-gmv-1">$8.9M</td>
-              <td id="t-gmv-2">$8.9M</td>
-              <td id="t-gmv-3">$8.9M</td>
+              <td id="t-gmv-1">$18.6M</td>
+              <td id="t-gmv-2">$18.6M</td>
+              <td id="t-gmv-3">$18.6M</td>
             </tr>
             <tr>
               <td>Manual Order Labor Savings</td>
@@ -730,15 +735,15 @@
             </tr>
             <tr class="subtotal">
               <td>Total Annual Benefit</td>
-              <td id="t-benefit-1">$9.0M</td>
-              <td id="t-benefit-2">$9.0M</td>
-              <td id="t-benefit-3">$9.0M</td>
+              <td id="t-benefit-1">$18.7M</td>
+              <td id="t-benefit-2">$18.7M</td>
+              <td id="t-benefit-3">$18.7M</td>
             </tr>
             <tr class="cost">
-              <td>Shopify Platform Fee</td>
-              <td id="t-platform-1">$28K</td>
-              <td id="t-platform-2">$28K</td>
-              <td id="t-platform-3">$28K</td>
+              <td>Shopify Platform Fee (0.18% of B2B GMV)</td>
+              <td id="t-platform-1">$139K</td>
+              <td id="t-platform-2">$139K</td>
+              <td id="t-platform-3">$139K</td>
             </tr>
             <tr class="cost">
               <td>One-Time Implementation (Year 1 only)</td>
@@ -748,27 +753,27 @@
             </tr>
             <tr class="subtotal cost">
               <td>Total Cost</td>
-              <td id="t-cost-1">$278K</td>
-              <td id="t-cost-2">$28K</td>
-              <td id="t-cost-3">$28K</td>
+              <td id="t-cost-1">$389K</td>
+              <td id="t-cost-2">$139K</td>
+              <td id="t-cost-3">$139K</td>
             </tr>
             <tr class="highlight">
               <td>Net Benefit</td>
-              <td id="t-net-1">$8.7M</td>
-              <td id="t-net-2">$9.0M</td>
-              <td id="t-net-3">$9.0M</td>
+              <td id="t-net-1">$18.3M</td>
+              <td id="t-net-2">$18.5M</td>
+              <td id="t-net-3">$18.5M</td>
             </tr>
             <tr>
               <td>Cumulative ROI</td>
-              <td><span class="roi-badge" id="t-roi-1">31×</span></td>
-              <td><span class="roi-badge" id="t-roi-2">58×</span></td>
-              <td><span class="roi-badge" id="t-roi-3">80×</span></td>
+              <td><span class="roi-badge" id="t-roi-1">47×</span></td>
+              <td><span class="roi-badge" id="t-roi-2">70×</span></td>
+              <td><span class="roi-badge" id="t-roi-3">83×</span></td>
             </tr>
           </tbody>
         </table>
       </div>
       <div style="padding:14px 20px;font-size:12px;color:var(--gray);background:var(--gray-light);border-top:1px solid var(--border)">
-        GMV uplift reflects incremental top-line GMV (not margin). Platform &amp; implementation figures are placeholders to be confirmed by the Shopify partner team.
+        GMV uplift reflects incremental top-line GMV brought online as adoption rises 48% → 70% (channel shift, not margin). Platform fee = 0.18% of B2B GMV; implementation is a placeholder to be confirmed by the Shopify partner team. Payments excluded — Paystand retained.
       </div>
     </div>
   </div>
@@ -855,9 +860,8 @@
     'total-orders': '2,889', 'aov': '2,229',
     'web-orders': '1,382', 'web-aov': '2,451',
     'manual-pct': 52, 'min-per-order': 10, 'labor-rate': '52.91', 'csrs': 10,
-    'impl-cost': '250,000', 'platform-fee-mo': '2,300',
-    'adoption-goal': 70, 'reorder-uplift': 22, 'aov-uplift': 0,
-    'adoption-today': 48
+    'impl-cost': '250,000', 'platform-rate': '0.18',
+    'adoption-today': 48, 'adoption-goal': 70, 'reorder-uplift': 0, 'aov-uplift': 0
   };
 
   function resetInputs() {
@@ -906,7 +910,7 @@
     chartCost = new Chart(document.getElementById('chartCost'), {
       type: 'bar',
       data: {
-        labels: ['Today (48%)', 'Goal (70%)'],
+        labels: ['Today (' + Math.round(d.adoptToday*100) + '%)', 'Goal (' + Math.round(d.adoptGoal*100) + '%)'],
         datasets: [{
           label: 'Monthly Online GMV',
           data: [d.onlineGMVtoday, d.onlineGMVgoal],
@@ -977,22 +981,22 @@
     const laborRate   = get('labor-rate');
 
     const implCost    = get('impl-cost');
-    const platformMo  = get('platform-fee-mo');
+    const platformRate = get('platform-rate') / 100;
 
-    const adoptToday  = get('adoption-today') / 100;
+    const adoptToday  = Math.max(0.01, get('adoption-today') / 100);
     const adoptGoal   = get('adoption-goal') / 100;
     const reorderPct  = get('reorder-uplift') / 100;
     const aovPct      = get('aov-uplift') / 100;
 
     // ── Derived GMV ──
-    const totalGMVmo    = totalOrders * aov;          // total monthly B2B GMV
-    const webGMVmo      = webOrders * webAov;          // online GMV today
-    const webGMVyr      = webGMVmo * 12;
+    const totalGMVmo     = totalOrders * aov;          // total monthly B2B GMV
+    const webGMVmo       = webOrders * webAov;          // online GMV today
     const onlineGMVtoday = webGMVmo;
-    const onlineGMVgoal  = totalGMVmo * adoptGoal;     // GMV online at adoption goal
+    // Channel shift: web GMV scales with online adoption (48% → 70% goal)
+    const onlineGMVgoal  = webGMVmo * (adoptGoal / adoptToday) * (1 + reorderPct) * (1 + aovPct);
 
-    // ── GMV uplift (reorder + AOV on web base — matches source sheet web × 1.22) ──
-    const gmvUplift = webGMVyr * ((1 + reorderPct) * (1 + aovPct) - 1);
+    // ── GMV uplift = incremental online GMV at the adoption goal ──
+    const gmvUplift = (onlineGMVgoal - onlineGMVtoday) * 12;
 
     // ── Labor savings ──
     const manualOrdersMo   = totalOrders * manualPct;
@@ -1003,7 +1007,7 @@
     // ── Totals ──
     const totalBenefit = gmvUplift + laborSavings;
 
-    const platformYr = platformMo * 12;
+    const platformYr = (totalGMVmo * 12) * platformRate;   // 0.18% of annual B2B GMV
     const costY1 = platformYr + implCost;
     const costY2 = platformYr;
     const costY3 = platformYr;
@@ -1072,12 +1076,12 @@
 
     // ── Tooltips ──
     document.getElementById('tip-gmv-uplift').innerHTML =
-      row('Web GMV / month', fmt(webGMVmo)) +
-      row('Web GMV / year', fmt(webGMVyr)) +
-      row('Reorder uplift', '+' + (reorderPct*100).toFixed(0) + '%') +
-      row('AOV uplift', '+' + (aovPct*100).toFixed(0) + '%') +
-      row('Incremental GMV', fmt(gmvUplift)) +
-      `<div class="tip-formula">Uplift = web GMV/yr × [(1+reorder%)(1+AOV%) − 1]. Top-line GMV, not margin.</div>`;
+      row('Online GMV today (' + Math.round(adoptToday*100) + '%)', fmt(onlineGMVtoday) + ' / mo') +
+      row('Online GMV at goal (' + Math.round(adoptGoal*100) + '%)', fmt(onlineGMVgoal) + ' / mo') +
+      row('Reorder / AOV lift', '+' + ((( 1+reorderPct)*(1+aovPct)-1)*100).toFixed(0) + '%') +
+      row('Incremental online GMV', fmt(gmvUplift / 12) + ' / mo') +
+      row('Annualized', fmt(gmvUplift)) +
+      `<div class="tip-formula">Web GMV scales with adoption: web × (goal% ÷ today%). Top-line GMV brought online, not margin.</div>`;
 
     document.getElementById('tip-labor-save').innerHTML =
       row('Manual orders / month', Math.round(manualOrdersMo).toLocaleString()) +
@@ -1118,8 +1122,11 @@
     setT('t-net-1', fmtBig(netY1)); setT('t-net-2', fmtBig(netY2)); setT('t-net-3', fmtBig(netY3));
     setT('t-roi-1', Math.round(roiY1) + '×'); setT('t-roi-2', Math.round(roiY2) + '×'); setT('t-roi-3', Math.round(roiY3) + '×');
 
+    // ── Platform fee display ──
+    document.getElementById('platform-fee-display').textContent = fmtBig(platformYr) + ' / yr';
+
     // ── Charts ──
-    buildCharts({ netY1, netY2, netY3, cumNetY1, cumNetY2, cumNetY3, cumCostY1, cumCostY2, cumCostY3, onlineGMVtoday, onlineGMVgoal });
+    buildCharts({ netY1, netY2, netY3, cumNetY1, cumNetY2, cumNetY3, cumCostY1, cumCostY2, cumCostY3, onlineGMVtoday, onlineGMVgoal, adoptToday, adoptGoal });
   }
 
   recalc();
